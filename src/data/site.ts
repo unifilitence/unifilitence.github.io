@@ -71,12 +71,12 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'LAB-02',
-    name: 'dsh-perf-guard',
+    name: 'dsh-light-guard',
     tagline: '零轮询性能护航与会话冷归档',
     description:
       '最近觉得 DSH 用久了越来越卡，干脆让 AI 顺藤摸瓜排查原因后动工的小工具：零轮询负担、支持可逆会话冷归档与存储体检，刚起步还在持续迭代中。',
     tags: ['DSH 插件', '性能排查', '冷归档'],
-    repoUrl: 'https://github.com/unifilitence/dsh-perf-guard',
+    repoUrl: 'https://github.com/unifilitence/dsh-light-guard',
     status: '持续施工中',
   },
   {

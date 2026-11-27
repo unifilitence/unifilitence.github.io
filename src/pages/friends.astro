@@ -1,0 +1,78 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { FRIENDS, SITE } from '../data/site';
+---
+
+<BaseLayout title="关于与玩伴" description="关于被窝观测站的主人，以及一起玩的朋友们。">
+  <header class="page-intro">
+    <div class="page-kicker">04 // ABOUT &amp; FRIENDS</div>
+    <h1 class="page-title">关于我与玩伴</h1>
+    <p class="page-desc">
+      一间藏在被窝暖光里的小站，也留着给好朋友串门的椅子。
+    </p>
+  </header>
+
+  <section class="lexicon-card" style="margin-bottom: 48px;">
+    <div class="lexicon-meta">
+      <span>ABOUT // {SITE.word.toUpperCase()}</span>
+      <span class="lexicon-badge">非科班 AI 玩家</span>
+    </div>
+    <div class="prose" style="max-width: none;">
+      <p>
+        你好，我是 <code>{SITE.word}</code>。
+        我并不是专业程序员，靠着 AI 工具刚入门折腾代码三个多月，但很享受把生活里冒出来的念头做成顺手小工具的过程。
+      </p>
+      <p>
+        平时最舒服的状态是窝在被窝里——最近很上头<strong>明日方舟的卫戍协议</strong>，也很喜欢追踪各种 <strong>AI 模型</strong>的新动态和玩法。
+      </p>
+      <p style="margin-bottom: 0;">
+        如果你想找我聊天或看看我公开折腾的东西，可以在
+        <a href={SITE.githubUrl} target="_blank" rel="noreferrer" style="color: var(--accent); text-decoration: underline;">
+          GitHub (@unifilitence)
+        </a>
+        找到我。
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <div class="section-title-group">
+        <span class="section-index">FRIENDS</span>
+        <h2 class="section-title">一起玩的朋友</h2>
+        <span class="section-en">Playmates &amp; Links</span>
+      </div>
+    </div>
+
+    <div class="friends-grid">
+      {FRIENDS.map((f) => (
+        <article class="friend-card">
+          <a href={f.siteUrl} target="_blank" rel="noreferrer">
+            <img class="friend-avatar" src={f.avatarUrl} alt={f.name} loading="lazy" />
+          </a>
+          <div>
+            <div class="friend-head">
+              <h3 class="friend-name">{f.name}</h3>
+              <span class="friend-rel">{f.relationTag}</span>
+            </div>
+            <a class="friend-site" href={f.siteUrl} target="_blank" rel="noreferrer">
+              {f.siteTitle} ↗
+            </a>
+            <p class="friend-note">{f.note}</p>
+            <div class="friend-links">
+              <a class="pill-link" href={f.siteUrl} target="_blank" rel="noreferrer">个人网站 ↗</a>
+              <a class="pill-link" href={f.githubUrl} target="_blank" rel="noreferrer">GitHub ↗</a>
+            </div>
+          </div>
+        </article>
+      ))}
+
+      <aside class="friend-seat">
+        <span class="friend-seat-title">SEAT // OPEN</span>
+        <p>
+          以后再把更多一起玩、一起折腾的朋友请进来。如果你也是我的朋友且有自己的小站或 GitHub，随时告诉我！
+        </p>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>

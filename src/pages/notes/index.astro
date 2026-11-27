@@ -1,0 +1,57 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const notes = (await getCollection('notes', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+);
+
+const grouped = notes.reduce<Record<number, typeof notes>>((acc, note) => {
+  const year = note.data.date.getFullYear();
+  acc[year] = acc[year] || [];
+  acc[year].push(note);
+  return acc;
+}, {});
+
+const years = Object.keys(grouped)
+  .map(Number)
+  .sort((a, b) => b - a);
+
+const formatDate = (d: Date) =>
+  `${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
+---
+
+<BaseLayout title="手记" description="随笔、AI 模型观察与日常碎片归档。">
+  <header class="page-intro">
+    <div class="page-kicker">01 // NOTES &amp; ARCHIVE</div>
+    <h1 class="page-title">手记</h1>
+    <p class="page-desc">
+      关于 AI 模型、用 AI 折腾小工具的心得，以及深夜被窝里冒出来的一点随想。所有文章均由 Markdown 编写并自动发布。
+    </p>
+  </header>
+
+  {years.map((year) => (
+    <section class="section-block" style="margin-top: 40px;">
+      <div class="section-head">
+        <div class="section-title-group">
+          <span class="section-index">YEAR</span>
+          <h2 class="section-title">{year}</h2>
+        </div>
+        <span class="section-en">{grouped[year].length} 篇</span>
+      </div>
+
+      <div class="notes-list">
+        {grouped[year].map((note) => (
+          <a class="note-row" href={`/notes/${note.id}`}>
+            <span class="note-date">{year}.{formatDate(note.data.date)}</span>
+            <div>
+              <h3 class="note-title">{note.data.title}</h3>
+              <p class="note-summary">{note.data.summary}</p>
+            </div>
+            <span class="note-cat">{note.data.category}</span>
+          </a>
+        ))}
+      </div>
+    </section>
+  ))}
+</BaseLayout>

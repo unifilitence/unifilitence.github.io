@@ -1,0 +1,206 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import GalleryArtwork from '../components/GalleryArtwork.astro';
+import { SITE, PROJECTS, FRIENDS, GALLERY } from '../data/site';
+
+const notes = (await getCollection('notes', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+);
+
+const formatDate = (d: Date) =>
+  `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
+---
+
+<BaseLayout>
+  <!-- Hero: 自造词辞典 × 被窝观测站 -->
+  <section class="hero-grid" aria-label="站点头图与自造词词条">
+    <div class="lexicon-card">
+      <div class="lexicon-meta">
+        <span>LEXICON // {SITE.lexicon.entryNo}</span>
+        <span class="lexicon-badge">被窝观测站 · BEDSIDE</span>
+      </div>
+
+      <div class="lexicon-word-row">
+        <h1 class="lexicon-word">{SITE.word}</h1>
+        <span class="lexicon-phonetic">{SITE.phonetic}</span>
+        <span class="lexicon-pos">{SITE.lexicon.pos}</span>
+      </div>
+
+      <p class="lexicon-etymology">{SITE.lexicon.etymology}</p>
+
+      <ol class="lexicon-defs">
+        {SITE.lexicon.definitions.map((def, idx) => (
+          <li>
+            <span class="def-num">0{idx + 1}.</span>
+            <span>{def}</span>
+          </li>
+        ))}
+      </ol>
+    </div>
+
+    <aside class="status-panel" aria-label="当前状态">
+      <div>
+        <div class="status-head">
+          <span>OBSERVATORY STATUS</span>
+          <span class="status-live">
+            <span class="theme-dot" aria-hidden="true"></span>
+            ONLINE
+          </span>
+        </div>
+
+        <dl class="status-list">
+          {SITE.now.map((row) => (
+            <div class="status-row">
+              <dt>{row.label}</dt>
+              <dd>{row.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+
+      <div class="status-foot">
+        <a class="pill-link" href={SITE.githubUrl} target="_blank" rel="noreferrer">GitHub ↗</a>
+        <a class="pill-link" href="/friends">关于与玩伴 →</a>
+      </div>
+    </aside>
+  </section>
+
+  <!-- 01 / 手记 -->
+  <section class="section-block" aria-labelledby="sec-notes">
+    <div class="section-head">
+      <div class="section-title-group">
+        <span class="section-index">01</span>
+        <h2 class="section-title" id="sec-notes">手记</h2>
+        <span class="section-en">Notes</span>
+      </div>
+      <a class="section-more" href="/notes">全部随笔 →</a>
+    </div>
+
+    <div class="notes-list">
+      {notes.slice(0, 4).map((note) => (
+        <a class="note-row" href={`/notes/${note.id}`}>
+          <span class="note-date">{formatDate(note.data.date)}</span>
+          <div>
+            <h3 class="note-title">{note.data.title}</h3>
+            <p class="note-summary">{note.data.summary}</p>
+          </div>
+          <span class="note-cat">{note.data.category}</span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- 02 / 工坊 -->
+  <section class="section-block" aria-labelledby="sec-lab">
+    <div class="section-head">
+      <div class="section-title-group">
+        <span class="section-index">02</span>
+        <h2 class="section-title" id="sec-lab">工坊</h2>
+        <span class="section-en">Lab &amp; Projects</span>
+      </div>
+      <a class="section-more" href="/lab">查看工坊 →</a>
+    </div>
+
+    <div class="card-grid-3">
+      {PROJECTS.map((proj) => (
+        <a class="lab-card" href={proj.repoUrl} target="_blank" rel="noreferrer">
+          <div>
+            <div class="lab-top">
+              <span class="lab-id">{proj.id}</span>
+              <span>{proj.status} ↗</span>
+            </div>
+            <h3 class="lab-name">{proj.name}</h3>
+            <p class="lab-tagline">{proj.tagline}</p>
+            <p class="lab-desc">{proj.description}</p>
+          </div>
+          <div class="tag-row">
+            {proj.tags.map((t) => <span class="tag">{t}</span>)}
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- 03 / 藏品 -->
+  <section class="section-block" aria-labelledby="sec-gallery">
+    <div class="section-head">
+      <div class="section-title-group">
+        <span class="section-index">03</span>
+        <h2 class="section-title" id="sec-gallery">藏品</h2>
+        <span class="section-en">Gallery &amp; Fragments</span>
+      </div>
+      <a class="section-more" href="/gallery">全部藏品 →</a>
+    </div>
+
+    <div class="gallery-grid">
+      {GALLERY.slice(0, 2).map((item) => (
+        <a class="gallery-card" href="/gallery">
+          <div class="gallery-visual">
+            <GalleryArtwork item={item} />
+          </div>
+          <div class="gallery-body">
+            <div class="gallery-meta">
+              <span>{item.category}</span>
+              <span>{item.date}</span>
+            </div>
+            <h3 class="gallery-title">{item.title}</h3>
+            <p class="gallery-caption">{item.caption}</p>
+          </div>
+        </a>
+      ))}
+
+      {GALLERY.length < 2 && (
+        <a class="friend-seat" href="/gallery">
+          <span class="friend-seat-title">ARCHIVE // COLLECTING</span>
+          <p>
+            后续会陆续收录不同时期的卫戍协议游戏截图，以及其他觉得有意思、想留下来分享的画面。
+          </p>
+        </a>
+      )}
+    </div>
+  </section>
+
+  <!-- 04 / 玩伴 -->
+  <section class="section-block" aria-labelledby="sec-friends">
+    <div class="section-head">
+      <div class="section-title-group">
+        <span class="section-index">04</span>
+        <h2 class="section-title" id="sec-friends">一起玩的朋友</h2>
+        <span class="section-en">Friends</span>
+      </div>
+      <a class="section-more" href="/friends">关于我与玩伴 →</a>
+    </div>
+
+    <div class="friends-grid">
+      {FRIENDS.map((f) => (
+        <article class="friend-card">
+          <a href={f.siteUrl} target="_blank" rel="noreferrer">
+            <img class="friend-avatar" src={f.avatarUrl} alt={f.name} loading="lazy" />
+          </a>
+          <div>
+            <div class="friend-head">
+              <h3 class="friend-name">{f.name}</h3>
+              <span class="friend-rel">{f.relationTag}</span>
+            </div>
+            <a class="friend-site" href={f.siteUrl} target="_blank" rel="noreferrer">
+              {f.siteTitle} ↗
+            </a>
+            <p class="friend-note">{f.note}</p>
+            <div class="friend-links">
+              <a class="pill-link" href={f.siteUrl} target="_blank" rel="noreferrer">个人网站 ↗</a>
+              <a class="pill-link" href={f.githubUrl} target="_blank" rel="noreferrer">GitHub ↗</a>
+            </div>
+          </div>
+        </article>
+      ))}
+
+      <aside class="friend-seat">
+        <span class="friend-seat-title">SEAT // OPEN</span>
+        <p>
+          被窝观测站的沙发还空着位置——以后认识更多一起打游戏、聊脑洞或折腾东西的朋友，都会慢慢请到这里来坐。
+        </p>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>

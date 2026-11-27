@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import GalleryArtwork from '../components/GalleryArtwork.astro';
+import { GALLERY } from '../data/site';
+---
+
+<BaseLayout title="藏品" description="游戏截图、空间氛围与日常兴趣收藏。">
+  <header class="page-intro">
+    <div class="page-kicker">03 // GALLERY &amp; FRAGMENTS</div>
+    <h1 class="page-title">藏品</h1>
+    <p class="page-desc">
+      收纳一些喜欢的画面：明日方舟卫戍协议的精彩瞬间、深夜桌面的小景、或者随手截下的有趣片段。
+    </p>
+  </header>
+
+  <div class="gallery-grid">
+    {GALLERY.map((item) => (
+      <article class="gallery-card">
+        <div class="gallery-visual">
+          {item.image ? (
+            <a href={item.image} target="_blank" rel="noreferrer" title="点击查看高清原图" style="width: 100%; height: 100%; display: block;">
+              <GalleryArtwork item={item} />
+            </a>
+          ) : (
+            <GalleryArtwork item={item} />
+          )}
+        </div>
+        <div class="gallery-body">
+          <div class="gallery-meta">
+            <span>{item.id} · {item.category}</span>
+            <span>{item.date}</span>
+          </div>
+          <h2 class="gallery-title">{item.title}</h2>
+          <p class="gallery-caption">{item.caption}</p>
+        </div>
+      </article>
+    ))}
+
+    <aside class="friend-seat">
+      <span class="friend-seat-title">ARCHIVE // COLLECTING</span>
+      <p>
+        更多卫戍协议游戏内截图、或者平时遇到有意思想分享的画面，会慢慢截下来挑着放进这里。
+      </p>
+    </aside>
+  </div>
+</BaseLayout>

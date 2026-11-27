@@ -1,0 +1,99 @@
+---
+import type { GalleryItem } from '../data/site';
+
+interface Props {
+  item: GalleryItem;
+}
+
+const { item } = Astro.props;
+
+const paletteMap = {
+  amber: { bg: '#EFE6D8', fg: '#B86B3B', line: 'rgba(34,32,29,0.16)' },
+  night: { bg: '#211D1A', fg: '#E09A64', line: 'rgba(237,231,221,0.16)' },
+  slate: { bg: '#E7E9EC', fg: '#46586B', line: 'rgba(34,32,29,0.14)' },
+  moss: { bg: '#E5EAE5', fg: '#4C6B57', line: 'rgba(34,32,29,0.14)' },
+};
+
+const p = paletteMap[item.accent];
+---
+
+{item.image ? (
+  <img src={item.image} alt={item.title} loading="lazy" />
+) : (
+  <svg
+    viewBox="0 0 640 360"
+    width="100%"
+    height="100%"
+    xmlns="http://www.w3.org/2000/svg"
+    role="img"
+    aria-label={item.title}
+  >
+    <rect width="640" height="360" fill={p.bg} />
+    <g stroke={p.line} stroke-width="1">
+      <line x1="0" y1="90" x2="640" y2="90" />
+      <line x1="0" y1="180" x2="640" y2="180" />
+      <line x1="0" y1="270" x2="640" y2="270" />
+      <line x1="160" y1="0" x2="160" y2="360" />
+      <line x1="320" y1="0" x2="320" y2="360" />
+      <line x1="480" y1="0" x2="480" y2="360" />
+    </g>
+
+    {item.motif === 'grid' && (
+      <g>
+        <rect x="210" y="96" width="220" height="168" fill="none" stroke={p.fg} stroke-width="1.6" />
+        <line x1="210" y1="152" x2="430" y2="152" stroke={p.fg} stroke-opacity="0.45" />
+        <line x1="210" y1="208" x2="430" y2="208" stroke={p.fg} stroke-opacity="0.45" />
+        <line x1="283" y1="96" x2="283" y2="264" stroke={p.fg} stroke-opacity="0.45" />
+        <line x1="356" y1="96" x2="356" y2="264" stroke={p.fg} stroke-opacity="0.45" />
+        <circle cx="246" cy="124" r="7" fill={p.fg} />
+        <circle cx="320" cy="180" r="10" fill="none" stroke={p.fg} stroke-width="2" />
+        <circle cx="392" cy="236" r="6" fill={p.fg} opacity="0.65" />
+      </g>
+    )}
+
+    {item.motif === 'lamp' && (
+      <g>
+        <defs>
+          <radialGradient id="lampGlow" cx="50%" cy="48%" r="42%">
+            <stop offset="0%" stop-color={p.fg} stop-opacity="0.52" />
+            <stop offset="100%" stop-color={p.fg} stop-opacity="0" />
+          </radialGradient>
+        </defs>
+        <circle cx="320" cy="172" r="135" fill="url(#lampGlow)" />
+        <path d="M250 242H390" stroke={p.fg} stroke-width="1.8" />
+        <path d="M276 242V178C276 153.7 295.7 134 320 134C344.3 134 364 153.7 364 178V242" fill="none" stroke={p.fg} stroke-width="1.8" />
+        <circle cx="320" cy="178" r="10" fill={p.fg} />
+      </g>
+    )}
+
+    {item.motif === 'card' && (
+      <g>
+        <rect x="190" y="96" width="260" height="168" rx="8" fill="none" stroke={p.fg} stroke-width="1.6" />
+        <line x1="220" y1="142" x2="365" y2="142" stroke={p.fg} stroke-width="2" />
+        <line x1="220" y1="176" x2="420" y2="176" stroke={p.fg} stroke-width="1.2" opacity="0.6" />
+        <line x1="220" y1="202" x2="395" y2="202" stroke={p.fg} stroke-width="1.2" opacity="0.45" />
+        <circle cx="408" cy="138" r="7" fill={p.fg} />
+      </g>
+    )}
+
+    {item.motif === 'horizon' && (
+      <g>
+        <path d="M120 240 L245 148 L345 206 L430 132 L520 240 Z" fill="none" stroke={p.fg} stroke-width="1.6" />
+        <circle cx="430" cy="96" r="14" fill="none" stroke={p.fg} stroke-width="1.4" />
+        <line x1="90" y1="240" x2="550" y2="240" stroke={p.fg} stroke-width="1.2" opacity="0.7" />
+      </g>
+    )}
+
+    <text
+      x="28"
+      y="334"
+      fill={p.fg}
+      font-family="JetBrains Mono, monospace"
+      font-size="13"
+      letter-spacing="2"
+      opacity="0.82"
+    >
+      {item.id} · {item.date}
+    </text>
+  </svg>
+)}

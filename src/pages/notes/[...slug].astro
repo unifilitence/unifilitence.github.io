@@ -1,0 +1,38 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const notes = await getCollection('notes', ({ data }) => !data.draft);
+  return notes.map((note) => ({
+    params: { slug: note.id },
+    props: { note },
+  }));
+}
+
+const { note } = Astro.props;
+const { Content } = await render(note);
+
+const formatDate = (d: Date) =>
+  `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
+---
+
+<BaseLayout title={note.data.title} description={note.data.summary}>
+  <article class="article-wrap">
+    <a class="back-link" href="/notes">← 返回手记列表</a>
+
+    <header class="article-header">
+      <div class="article-meta">
+        <span>{formatDate(note.data.date)}</span>
+        <span>·</span>
+        <span>{note.data.category}</span>
+      </div>
+      <h1 class="page-title">{note.data.title}</h1>
+      {note.data.subtitle && <p class="article-subtitle">{note.data.subtitle}</p>}
+    </header>
+
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
+</BaseLayout>

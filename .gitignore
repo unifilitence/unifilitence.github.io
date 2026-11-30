@@ -12,7 +12,8 @@ npm-debug.log*
 .env
 .env.*
 
-# local temp
+# local temp & private session state
 .tmp/
+STATE.md
 .DS_Store
 Thumbs.db

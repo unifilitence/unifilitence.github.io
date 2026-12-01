@@ -15,5 +15,6 @@ npm-debug.log*
 # local temp & private session state
 .tmp/
 STATE.md
+STYLE.md
 .DS_Store
 Thumbs.db
